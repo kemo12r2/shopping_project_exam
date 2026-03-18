@@ -19,22 +19,24 @@ class _LoginScreenState extends State<LoginScreen> {
   void dispose() {
     // bug 1
     email.dispose();
+    pass.dispose();
     super.dispose();
   }
 
   void _login() {
 
-    // BUG 2 – 
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
+   
 
     if (_formkey.currentState!.validate()) {
 
-      //  BUG 3 
-      Navigator.push(
+      // becouse fist home screen
+      Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => const HomeScreen()),
       );
+      //the massage is  show in the home screen
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
     }
   }
 
@@ -63,9 +65,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: email,
                   keyboardType: TextInputType.emailAddress,
                   validator: (value) {
-                    // BUG 4 
                     if (value == null || value.isEmpty) {
                       return 'invalid email';
+                    }
+                    // the email  please enter your @gmail.com
+                    if(!value.contains('@gmail.com')) {
+                      return "please enter your @gmail.com";
                     }
                     return null;
                   },
@@ -82,9 +87,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: pass,
                   obscureText: obscure,
                   validator: (value) {
-                    // BUG 5 
                     if (value == null || value.isEmpty) {
-                      return 'invalid email';
+                      return 'invalid password';//the show password
+                    }
+                    // the password must be at least 6 characters
+                      if (value.length < 6) {
+                      return "Password must be at least 6 characters";
                     }
                     return null;
                   },

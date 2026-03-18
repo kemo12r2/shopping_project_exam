@@ -19,8 +19,8 @@ class HomeScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(12),
             child: Center(
-              // BUG 8
-              child: Text(provider.total.toString()),
+              // the total price is show
+              child: Text(provider.total.toStringAsFixed(2)),
             ),
           )
         ],
@@ -43,8 +43,15 @@ class HomeScreen extends StatelessWidget {
             title: p.title,
             price: "${p.price} LE",
             imageUrl: p.imageUrl,
-            // BUG 9
-            onTap: () {},
+            // the description is show
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => ProductDetailsScreen(product: p),
+                ),
+              );
+            },
           );
         },
       ),
